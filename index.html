@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Défi 10 Secondes - Technologie</title>
+<style>
+:root{
+  --blue:#35b7ff;
+  --yellow:#ffd43b;
+  --green:#00ff72;
+  --red:#ff3030;
+  --panel:rgba(5,8,16,.9);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;width:100%;height:100%;overflow:hidden;
+  background:#02040a;color:white;font-family:Arial,Helvetica,sans-serif;user-select:none;
+}
+button,input{font-family:inherit}
+.scene{
+  position:relative;width:100vw;height:100dvh;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 14%,rgba(255,255,255,.18),transparent 17%),
+    radial-gradient(circle at 50% 58%,rgba(53,183,255,.20),transparent 25%),
+    linear-gradient(180deg,#323c4b 0%,#111722 42%,#030409 100%);
+}
+.title{
+  position:absolute;top:1.1dvh;left:0;right:0;height:10dvh;z-index:20;
+  text-align:center;text-shadow:0 5px 18px #000;pointer-events:none;
+}
+.title h1{margin:0;font-size:clamp(25px,7vw,58px);line-height:.92;font-weight:1000;font-style:italic;letter-spacing:1px;text-transform:uppercase}
+.title span{display:block;color:var(--blue);font-size:1.2em;text-shadow:0 0 20px rgba(53,183,255,.6)}
+.title p{margin:.35dvh 0 0;color:var(--yellow);font-size:clamp(12px,3.5vw,20px);font-weight:1000;letter-spacing:1px;text-transform:uppercase}
+.bgTrack{
+  position:absolute;left:50%;top:34dvh;width:92vw;height:50dvh;
+  transform:translateX(-50%) perspective(340px) rotateX(64deg);transform-origin:50% 0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.75) 0 12px,transparent 12px 30px),linear-gradient(90deg,#050505 0 18%,#2d2d2d 18% 82%,#050505 82%);
+  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.55;z-index:1;
+}
+.cockpit{
+  position:absolute;left:-10vw;right:-10vw;bottom:-12dvh;height:36dvh;z-index:2;
+  background:radial-gradient(ellipse at 50% 16%,#103c71 0%,#08111a 36%,#020205 74%);
+  clip-path:ellipse(73% 58% at 50% 80%);
+}
+.halo{position:absolute;left:50%;top:59dvh;width:9px;height:13dvh;background:linear-gradient(90deg,#030303,#222,#030303);border:1px solid #444;border-radius:9px;transform:translateX(-50%);z-index:3;box-shadow:0 0 18px #000}
+.topGrid{
+  position:absolute;left:3vw;right:3vw;top:12dvh;height:25dvh;z-index:30;
+  display:grid;grid-template-columns:1fr 1fr;gap:2.2vw;
+}
+.card{
+  min-width:0;background:linear-gradient(145deg,rgba(9,13,23,.95),rgba(0,0,0,.88));
+  border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:8px;
+  box-shadow:0 12px 35px rgba(0,0,0,.85),0 0 18px rgba(53,183,255,.14);
+  overflow:hidden;position:relative;
+}
+.cardTitle{font-size:clamp(12px,3.5vw,20px);font-weight:1000;color:var(--yellow);margin:0 0 5px;text-transform:uppercase;letter-spacing:.5px;line-height:1}
+.targetCard{display:flex;flex-direction:column}
+.targetBox{flex:1;border-radius:12px;background:linear-gradient(145deg,#0e1620,#030407);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.targetNumber{font-size:clamp(34px,11vw,82px);font-weight:1000;color:var(--blue);text-shadow:0 0 20px rgba(53,183,255,.6);line-height:1}
+.targetText{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:10px;color:#9fb6cc;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.scoreHeader{display:grid;grid-template-columns:18px 1fr 52px;gap:4px;font-size:9px;color:#9fb6cc;font-weight:900;text-transform:uppercase;margin-bottom:3px;padding:0 4px}
+.scoreRow{display:grid;grid-template-columns:18px 1fr 52px;gap:4px;align-items:center;min-height:23px;margin:3px 0;padding:3px 4px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.07)}
+.scoreRow.gold{background:linear-gradient(90deg,rgba(255,212,59,.28),rgba(255,255,255,.04));border-color:rgba(255,212,59,.35)}
+.scoreRow.empty{opacity:.42}.rank{font-size:12px;font-weight:1000;color:var(--yellow);text-align:center}.who{font-size:10.5px;font-weight:1000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.score{font-size:10.5px;font-weight:1000;color:#72ffad;text-align:right;font-variant-numeric:tabular-nums}.firebaseState,.firebaseDebug{display:none}
+.middlePanel{
+  position:absolute;left:5vw;right:5vw;top:39dvh;height:17dvh;z-index:25;
+  display:grid;place-items:center;text-align:center;
+}
+.precisionBox{width:100%;height:100%;border-radius:20px;background:linear-gradient(145deg,rgba(9,13,23,.93),rgba(0,0,0,.86));border:1px solid rgba(255,255,255,.18);box-shadow:0 16px 45px rgba(0,0,0,.85),0 0 25px rgba(53,183,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+.precisionTitle{font-size:clamp(13px,3.7vw,22px);font-weight:1000;color:var(--yellow);text-transform:uppercase;margin-bottom:4px}.precisionSub{font-size:clamp(12px,3.2vw,18px);font-weight:800;color:#d8e3ef;line-height:1.2}
+.dashboard{
+  position:absolute;left:4vw;right:4vw;bottom:2dvh;height:39dvh;z-index:40;
+  background:radial-gradient(circle at 50% 0%,rgba(53,183,255,.28),transparent 38%),linear-gradient(145deg,#242b36,#030406 70%);
+  border:2px solid #3e4651;border-radius:28px;box-shadow:0 18px 60px rgba(0,0,0,.95),inset 0 0 35px rgba(255,255,255,.08),0 0 26px rgba(53,183,255,.3);
+  display:grid;grid-template-columns:54px 1fr 54px;gap:7px;align-items:center;padding:10px;
+}
+.gauge{width:54px;height:54px;border-radius:50%;border:3px solid #4d5660;background:radial-gradient(circle,#17202a 0%,#06070a 65%,#000 100%);position:relative;box-shadow:inset 0 0 18px #000,0 0 14px rgba(53,183,255,.14)}
+.gauge:before{content:"";position:absolute;inset:10%;border-radius:50%;border:1px dashed rgba(255,255,255,.45)}.gauge:after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;background:#e8e8e8;border-radius:50%;transform:translate(-50%,-50%);z-index:3}.needle{position:absolute;left:50%;top:50%;width:42%;height:3px;background:var(--blue);border-radius:4px;transform-origin:left center;transform:rotate(135deg);box-shadow:0 0 8px var(--blue);z-index:2}.gTitle{position:absolute;top:35%;left:0;right:0;text-align:center;font-size:9px;font-weight:900}.tick{position:absolute;left:50%;top:50%;width:2px;height:7%;background:rgba(255,255,255,.65);transform-origin:50% 0}
+.centerPanel{height:100%;background:linear-gradient(180deg,#101823,#040507);border:2px solid #303946;border-radius:22px;box-shadow:inset 0 0 28px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px}
+.chronoLabel{letter-spacing:2px;color:#9fb6cc;font-size:10px;font-weight:900;text-transform:uppercase}.ledStrip{display:flex;gap:3px;width:100%;max-width:220px}.led{flex:1;height:8px;border-radius:4px;background:#1a1a1a;border:1px solid #333}.led.active{background:linear-gradient(#00ff73,#00a94d);box-shadow:0 0 12px #00ff73}
+#chrono{font-size:clamp(44px,14vw,78px);font-weight:1000;font-variant-numeric:tabular-nums;line-height:.95;text-shadow:0 0 22px rgba(53,183,255,.55)}#status{font-size:clamp(15px,4.3vw,24px);font-weight:1000;color:var(--yellow);text-align:center;min-height:24px;text-shadow:0 3px 14px #000}
+#startBtn{width:100%;max-width:260px;border:0;border-radius:17px;padding:16px 12px;background:radial-gradient(circle at 50% 35%,#35b7ff,#0050a6 70%);color:white;font-weight:1000;font-size:clamp(18px,5.8vw,28px);letter-spacing:1px;cursor:pointer;box-shadow:0 7px 0 #05315c,0 0 26px rgba(53,183,255,.5),0 16px 28px rgba(0,0,0,.85);text-transform:uppercase}#startBtn:active{transform:translateY(4px);box-shadow:0 3px 0 #05315c,0 0 16px rgba(53,183,255,.5)}
+.garageBtn{position:absolute;right:10px;top:10px;z-index:70;width:34px;height:34px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(0,0,0,.45);color:white;font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 12px rgba(255,255,255,.15)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:200;display:none;place-items:center;padding:14px}.modalBox{width:min(430px,92vw);background:linear-gradient(145deg,#171c25,#06070b);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:22px;text-align:center;box-shadow:0 30px 90px #000}.modalBox h2{margin:0 0 10px;font-size:28px}.modalBox p{color:#d7dde7}.modalBox b{color:#72ffad}.modalBox input{width:100%;margin:8px 0;padding:14px;border-radius:12px;border:1px solid #4b5563;background:#05070b;color:white;font-size:17px}.modalBox button{margin-top:10px;width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(#19d66d,#087b3e);color:white;font-size:18px;font-weight:1000;cursor:pointer}.trophyCup{font-size:78px;margin-bottom:8px;filter:drop-shadow(0 0 18px rgba(255,212,59,.55));animation:trophyBounce 1s ease-in-out infinite alternate}.rankMessage{font-size:20px;font-weight:1000;color:var(--yellow);margin-bottom:10px;text-shadow:0 0 12px rgba(255,212,59,.35)}@keyframes trophyBounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-6px) scale(1.04)}}
+.introOverlay{position:fixed;inset:0;z-index:250;background:radial-gradient(circle at center,rgba(20,25,35,.94),rgba(0,0,0,.98));display:flex;align-items:center;justify-content:center;padding:18px}.introBox{width:min(620px,92vw);background:linear-gradient(145deg,#131923,#05070b);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:22px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.9)}.introBox h2{margin:0 0 10px;font-size:clamp(28px,8vw,42px);color:var(--yellow);text-shadow:0 4px 18px #000}.introBox p{color:#d9e2ec;line-height:1.35;font-size:15px;margin:9px 0}.rgpdWarn{margin-top:14px;padding:13px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#ffd9d9;font-weight:700;font-size:13px}.introButtons{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}.acceptBtn,.declineBtn{border:0;border-radius:14px;padding:15px 20px;font-size:17px;font-weight:1000;cursor:pointer}.acceptBtn{background:linear-gradient(#1ce276,#098b45);color:white}.declineBtn{background:linear-gradient(#ff4a4a,#a80f0f);color:white}
+.flashScreen{animation:flashScreen .18s linear 2}.shake{animation:shake .28s linear 3}.championFlash{animation:championFlash .6s linear 4}@keyframes flashScreen{50%{filter:brightness(1.8) saturate(1.4)}}@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}@keyframes championFlash{50%{filter:hue-rotate(40deg) brightness(1.4)}}
+@media(min-width:701px){.topGrid{left:8vw;right:8vw;height:28dvh}.middlePanel{left:24vw;right:24vw}.dashboard{left:16vw;right:16vw}.title h1{font-size:56px}.title p{font-size:20px}.who{font-size:15px}.score{font-size:15px}.scoreRow{grid-template-columns:28px 1fr 76px;padding:7px}.scoreHeader{grid-template-columns:28px 1fr 76px;font-size:11px}.cardTitle{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="introOverlay" id="introOverlay"><div class="introBox"><h2>⏱️ DÉFI 10 SECONDES</h2><p>Clique pour lancer, reclique pour viser exactement 10.000 secondes.</p><p>À 12 secondes, c’est perdu automatiquement.</p><div class="rgpdWarn">Données stockées : prénom, classe et record uniquement, pour afficher le classement du jeu.</div><div class="introButtons"><button class="acceptBtn" id="acceptGame">ACCÉDER AU JEU</button><button class="declineBtn" id="declineGame">REFUSER</button></div></div></div>
+  <div class="bgTrack"></div><div class="cockpit"></div><div class="halo"></div><button class="garageBtn" id="garageBtn" title="Garage">🏁</button>
+  <div class="title"><h1>DÉFI<span>10 SECONDES</span></h1><p>TECHNOLOGIE</p></div>
+  <div class="topGrid"><div class="card targetCard"><h3 class="cardTitle">// Cible</h3><div class="targetBox"><div class="targetNumber">10.000</div><div class="targetText">Objectif parfait</div></div></div><div class="card leaderboard"><h3>🏆 Top 5</h3><div class="scoreHeader"><div>#</div><div>Nom / Classe</div><div>Record</div></div><div class="firebaseState" id="firebaseState">Firebase...</div><div id="scores"></div><div class="firebaseDebug" id="firebaseDebug"></div></div></div>
+  <div class="middlePanel"><div class="precisionBox"><div class="precisionTitle">Zone de précision</div><div class="precisionSub">Lance le chrono, puis stoppe-le au plus près de 10 secondes.</div></div></div>
+  <div class="dashboard"><div class="gauge" id="rpmGauge"><div class="needle" id="rpmNeedle"></div><div class="gTitle">ÉCART</div></div><div class="centerPanel"><div class="chronoLabel">Chrono</div><div class="ledStrip" id="ledStrip"><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div></div><div id="chrono">00.000</div><div id="status">PRÊT ?</div><button id="startBtn">LANCER</button></div><div class="gauge" id="speedGauge"><div class="needle" id="speedNeedle"></div><div class="gTitle">TEMPS</div></div></div>
+  <div class="modal" id="garageModal"><div class="modalBox"><h2>🔧 GARAGE</h2><p>Code d’entrée administrateur</p><input id="garageCode" maxlength="8" inputmode="numeric" placeholder="Code" /><button id="garageResetBtn">RESET DES SCORES</button></div></div>
+  <div class="modal" id="modal"><div class="modalBox"><div class="trophyCup">🏆</div><div class="rankMessage" id="rankMessage">TOP 5</div><h2>RECORD !</h2><p>Écart avec 10.000 s : <b id="finalTime"></b> ms</p><input id="playerName" maxlength="18" placeholder="Prénom" /><input id="playerClass" maxlength="12" placeholder="Classe ex : 4eB" /><button id="saveBtn">VALIDER LE SCORE</button></div></div>
+  <div class="modal" id="lostModal"><div class="modalBox"><h2>❌ PERDU !</h2><p id="lostMessage">Essaie encore.</p><p>Temps réalisé : <b id="lostTime"></b></p><button id="retryBtn">RECOMMENCER</button></div></div>
+</div>
+<script type="module">
+const USE_FIREBASE=true,DB_PATH="f1-10-secondes/scores";
+const firebaseConfig={apiKey:"AIzaSyBfcuoAvR2k4GccwuDGtz2KriEcqQUIZgw",authDomain:"grand-prix-formula-1.firebaseapp.com",databaseURL:"https://grand-prix-formula-1-default-rtdb.europe-west1.firebasedatabase.app",projectId:"grand-prix-formula-1",storageBucket:"grand-prix-formula-1.firebasestorage.app",messagingSenderId:"2939754915",appId:"1:2939754915:web:27bdfaccbe70fc26f66216"};
+let firebase=null,firebaseOK=false,state='idle',startTime=0,raf=null,pendingRecord=null,scores=[],audioCtx=null;
+const $=id=>document.getElementById(id),scene=$('scene'),chrono=$('chrono'),statusEl=$('status'),startBtn=$('startBtn'),rpmNeedle=$('rpmNeedle'),speedNeedle=$('speedNeedle'),scoresDiv=$('scores'),firebaseStateEl=$('firebaseState'),firebaseDebugEl=$('firebaseDebug'),modal=$('modal'),lostModal=$('lostModal'),lostTime=$('lostTime'),lostMessage=$('lostMessage'),retryBtn=$('retryBtn'),finalTime=$('finalTime'),rankMessage=$('rankMessage'),playerName=$('playerName'),playerClass=$('playerClass'),saveBtn=$('saveBtn'),ledStrip=[...document.querySelectorAll('.led')],introOverlay=$('introOverlay'),acceptGame=$('acceptGame'),declineGame=$('declineGame'),garageBtn=$('garageBtn'),garageModal=$('garageModal'),garageCode=$('garageCode'),garageResetBtn=$('garageResetBtn');
+function ensureAudio(){try{if(!audioCtx&&(window.AudioContext||window.webkitAudioContext))audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume()}catch(e){audioCtx=null}}
+function tone(f,d=.2,type='triangle',v=.04){if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+d);o.stop(audioCtx.currentTime+d)}
+function playChampion(){[523,659,784,1046,988,784,1174,1046].forEach((f,i)=>setTimeout(()=>tone(f,.32,'sawtooth',.055),i*210))}function playLost(){tone(180,.5,'sawtooth',.05)}function playStart(){tone(420,.15,'square',.04)}function playStop(){tone(780,.18,'triangle',.05)}
+function showTime(ms){chrono.textContent=(ms/1000).toFixed(3).padStart(6,'0')}function setStatus(t){statusEl.textContent=t}function resetVisual(){ledStrip.forEach(l=>l.classList.remove('active'));rpmNeedle.style.transform='rotate(135deg)';speedNeedle.style.transform='rotate(135deg)'}
+function tick(){if(state!=='running')return;const elapsed=performance.now()-startTime;showTime(elapsed);const ratio=Math.min(1,elapsed/12000);speedNeedle.style.transform=`rotate(${135+ratio*122}deg)`;rpmNeedle.style.transform=`rotate(${135+Math.min(1,Math.abs(10000-elapsed)/10000)*122}deg)`;ledStrip.forEach((l,i)=>l.classList.toggle('active',i<Math.floor(ratio*10)));if(elapsed>=12000){autoLose();return}raf=requestAnimationFrame(tick)}
+function startGame(){ensureAudio();state='running';startTime=performance.now();pendingRecord=null;showTime(0);resetVisual();setStatus('VISE 10.000 !');startBtn.textContent='STOP';playStart();tick()}function stopGame(){const elapsed=performance.now()-startTime;cancelAnimationFrame(raf);state='idle';playStop();showTime(elapsed);const record=Math.round(Math.abs(elapsed-10000));pendingRecord=record;setStatus('ÉCART : '+record+' ms');startBtn.textContent='REJOUER';if(record===0||isTopFiveScore(record)){const rank=getFutureRank(record);rankMessage.textContent=record===0?'🏆 10.000 PILE ! VICTOIRE PARFAITE !':rankLabel(rank);finalTime.textContent=record;modal.style.display='grid';playChampion();setTimeout(()=>playerName.focus(),80)}else{pendingRecord=null;lostTime.textContent=(elapsed/1000).toFixed(3)+' s';lostMessage.textContent='PERDU ! Tu n’entres pas dans le Top 5. Essaie encore.';lostModal.style.display='grid';playLost()}}
+function autoLose(){cancelAnimationFrame(raf);state='idle';showTime(12000);pendingRecord=null;lostTime.textContent='12.000 s';lostMessage.textContent='PERDU ! Tu as dépassé 12 secondes.';lostModal.style.display='grid';setStatus('TROP TARD !');startBtn.textContent='REJOUER';playLost()}
+function buttonAction(e){e.preventDefault();e.stopPropagation();if(state==='idle')startGame();else if(state==='running')stopGame()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function val(s){const v=Number(s?.record??s?.score??s?.ecart);return Number.isFinite(v)?v:null}function norm(list){return[...list].map(s=>({name:s?.name||s?.prenom||'Anonyme',classe:s?.classe||s?.class||'Classe ?',record:val(s),date:s?.date||0})).filter(s=>s.record!==null).sort((a,b)=>a.record-b.record).slice(0,5)}function isTopFiveScore(r){const top=norm(scores);return top.length<5||Number(r)<Number(top[4].record)}function getFutureRank(r){const sim=norm([...scores,{name:'TMP',classe:'TMP',record:Number(r)}]);return sim.findIndex(s=>s.name==='TMP')+1}function rankLabel(r){return({1:'🥇 VOUS ÊTES 1er DU CLASSEMENT !',2:'🥈 VOUS ÊTES 2e DU CLASSEMENT !',3:'🥉 VOUS ÊTES 3e DU CLASSEMENT !',4:'🏁 VOUS ÊTES 4e DU CLASSEMENT !',5:'🔥 VOUS ÊTES 5e DU CLASSEMENT !'}[r]||'🏆 TOP 5')}
+function renderScores(){const top=norm(scores);scoresDiv.innerHTML='';for(let i=0;i<5;i++){const s=top[i],row=document.createElement('div');row.className='scoreRow'+(i===0&&s?' gold':'')+(!s?' empty':'');row.innerHTML=s?`<div class="rank">${i+1}</div><div class="who">${esc(s.name)} / ${esc(s.classe)}</div><div class="score">${s.record} ms</div>`:`<div class="rank">${i+1}</div><div class="who">Libre / ---</div><div class="score">---</div>`;scoresDiv.appendChild(row)}}
+async function saveScore(){if(pendingRecord===null)return;const item={name:playerName.value.trim()||'Anonyme',classe:playerClass.value.trim()||'Classe ?',record:Number(pendingRecord),date:Date.now()};if(firebaseOK){try{await firebase.push(firebase.ref(firebase.database,DB_PATH),item)}catch(err){alert('Erreur Firebase : '+err.message)}}else{scores.push(item);scores=norm(scores);localStorage.setItem('tenSecScores',JSON.stringify(scores));renderScores()}pendingRecord=null;playerName.value='';playerClass.value='';modal.style.display='none';showTime(0);setStatus('PRÊT ?');startBtn.textContent='LANCER'}
+async function resetScores(){if(garageCode.value.trim()!=='1982'){alert('Code incorrect.');garageCode.value='';return}if(firebaseOK){try{await firebase.set(firebase.ref(firebase.database,DB_PATH),null)}catch(err){alert('Erreur reset : '+err.message);return}}scores=[];localStorage.removeItem('tenSecScores');renderScores();garageCode.value='';garageModal.style.display='none';showTime(0);setStatus('PRÊT ?');startBtn.textContent='LANCER'}
+async function initFirebase(){if(!USE_FIREBASE){scores=JSON.parse(localStorage.getItem('tenSecScores')||'[]');renderScores();return}try{const appMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');const dbMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');const app=appMod.initializeApp(firebaseConfig);firebase={...dbMod,database:dbMod.getDatabase(app)};firebaseOK=true;firebase.onValue(firebase.ref(firebase.database,DB_PATH),snap=>{const all=[];snap.forEach(child=>{const v=child.val();if(v)all.push(v)});scores=norm(all);renderScores()})}catch(err){firebaseOK=false;scores=JSON.parse(localStorage.getItem('tenSecScores')||'[]');renderScores()}}
+startBtn.addEventListener('click',buttonAction);saveBtn.addEventListener('click',saveScore);retryBtn.addEventListener('click',()=>{lostModal.style.display='none';showTime(0);setStatus('PRÊT ?');startBtn.textContent='LANCER'});acceptGame.addEventListener('click',()=>{introOverlay.style.display='none';ensureAudio()});declineGame.addEventListener('click',()=>{window.location.href='https://www.google.com'});garageBtn.addEventListener('click',()=>{garageModal.style.display='grid';garageCode.value='';setTimeout(()=>garageCode.focus(),80)});garageResetBtn.addEventListener('click',resetScores);
+for(const gauge of [$('rpmGauge'),$('speedGauge')]){for(let i=0;i<9;i++){const t=document.createElement('div');t.className='tick';t.style.transform=`rotate(${135+i*18}deg) translateY(-44%)`;gauge.appendChild(t)}}
+initFirebase();renderScores();
+</script>
+</body>
+</html>
